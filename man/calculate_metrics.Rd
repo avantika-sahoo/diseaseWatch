@@ -4,24 +4,25 @@
 \alias{calculate_metrics}
 \title{Calculate metrics of data}
 \usage{
-calculate_metrics(df)
+calculate_metrics(df, columns = NULL)
 }
 \arguments{
 \item{df}{A data frame}
+
+\item{columns}{Optional character vector specifying which numeric columns
+to analyze. If NULL, all numeric columns are chosen.}
 }
 \value{
-Metrics of infectious disease data
+A data frame containing the statistics of numeric columns.
 }
 \description{
-This function calculates metrics from the infectious disease
-data. Metrics of case counts are calculated, including the mean, median,
-minumum, and maximum.
+This function calculates metrics for numeric columns, including
+the mean, median, minimum, maximum, standard deviation, and variance.
 }
 \examples{
 df <- data.frame(
-  date = c("2026-08-15", "2026-12-12"),
-  region = c("Region A", "Region A"),
   cases = c(25, 32),
+  deaths = c(13000, 12000),
   population = c(100000, 100000)
 )
 

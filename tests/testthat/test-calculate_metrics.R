@@ -126,5 +126,27 @@ test_that("Statistics are calculated correctly", {
   expect_equal(result$median, c(200, 10))
   expect_equal(result$min, c(100, 5))
   expect_equal(result$max, c(600, 15))
+  expect_equal(result$sd, c(sqrt(70000), 5))
+  expect_equal(result$variance, c(70000, 25))
+
+})
+
+test_that("Missing values are handled correctly", {
+
+  df <- data.frame(
+    cases = c(100, NA, 300),
+    deaths = c(NA_real_, NA_real_, NA_real_),
+    recovered = c(NA, 80, NA)
+  )
+
+  result <- calculate_metrics(df)
+
+  expect_equal(result$total, c(400, NA, 80))
+  expect_equal(result$mean, c(200, NA, 80))
+  expect_equal(result$median, c(200, NA, 80))
+  expect_equal(result$min, c(100, NA, 80))
+  expect_equal(result$max, c(300, NA, 80))
+  expect_equal(result$sd, c(sqrt(20000), NA, NA))
+  expect_equal(result$variance, c(20000, NA, NA))
 
 })

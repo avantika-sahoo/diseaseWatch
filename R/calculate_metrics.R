@@ -1,16 +1,17 @@
 #' @name calculate_metrics
 #' @title Calculate metrics of data
 #' @param df A data frame
-#' @description  This function calculates metrics from the infectious disease
-#'   data. Metrics of case counts are calculated, including the mean, median,
-#'   minumum, and maximum.
-#' @returns Metrics of infectious disease data
-
+#' @param columns Optional character vector specifying which numeric columns
+#'   to analyze. If NULL, all numeric columns are chosen.
+#' @description  This function calculates metrics for numeric columns, including
+#'   the mean, median, minimum, maximum, standard deviation, and variance.
+#' @returns A data frame containing the statistics of numeric columns.
+#' @importFrom stats median sd var
+#' @export
 #' @examples
 #' df <- data.frame(
-#'   date = c("2026-08-15", "2026-12-12"),
-#'   region = c("Region A", "Region A"),
 #'   cases = c(25, 32),
+#'   deaths = c(13000, 12000),
 #'   population = c(100000, 100000)
 #' )
 #'
@@ -63,15 +64,33 @@ calculate_metrics <- function(df, columns = NULL) {
   # Calculate metrics for each selected column
   metrics <- lapply(columns, function(col) {
 
+    # Remove missing values
     values <- df[[col]]
+    values <- values[!is.na(values)]
 
+    if (length(values) == 0) {
+      return(data.frame(
+        variable = col,
+        total = NA_real_,
+        mean = NA_real_,
+        median = NA_real_,
+        min = NA_real_,
+        max = NA_real_,
+        sd = NA_real_,
+        variance = NA_real_
+      ))
+    }
+
+    # Calculate metrics
     data.frame(
       variable = col,
-      total = sum(values, na.rm = TRUE),
-      mean = mean(values, na.rm = TRUE),
-      median = median(values, na.rm = TRUE),
-      min = min(values, na.rm = TRUE),
-      max = max(values, na.rm = TRUE)
+      total = sum(values),
+      mean = mean(values),
+      median = median(values),
+      min = min(values),
+      max = max(values),
+      sd = sd(values),
+      variance = var(values)
     )
 
   })
