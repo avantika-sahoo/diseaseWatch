@@ -3,13 +3,13 @@
 #' @param df A data frame
 #' @description  This function prepares a data frame containing infectious
 #'   data for analysis. This function will clean the data by removing
-#'   duplicates, standardize formats, and handle missing values.
+#'   duplicates, standardizing formats, and handling missing values.
 #' @returns A cleaned and standardized data frame
 #' @export
 #' @examples
 #' df <- data.frame(
-#'   region = c("Region A", "Region A"),
-#'   cases = c(25, 32),
+#'   "Total Cases" = c("1,000", "200", "3,214"),
+#'   "Total Deaths" = c("241", "3,240", "1,000"),
 #'   population = c(100000, 100000)
 #' )
 #'
