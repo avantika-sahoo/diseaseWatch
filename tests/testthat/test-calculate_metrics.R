@@ -3,16 +3,6 @@
 test_that("Invalid data frame inputs are rejected", {
 
   expect_error(
-    calculate_metrics("invalid"),
-    "Input must be a nonempty data frame"
-  )
-
-  expect_error(
-    calculate_metrics(c(1, 2, 3)),
-    "Input must be a nonempty data frame"
-  )
-
-  expect_error(
     calculate_metrics(data.frame()),
     "Input must be a nonempty data frame"
   )

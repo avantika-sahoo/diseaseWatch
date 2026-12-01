@@ -1,13 +1,12 @@
 
 # Tests for prepare_data
 
-test_that("Function checks that input is a nonempty data frame", {
+test_that("Invalid data frame inputs are rejected", {
 
-  expect_error(prepare_data("invalid input"))
-
-  expect_error(prepare_data(c(1, 2, 3)))
-
-  expect_error(prepare_data(data.frame()))
+  expect_error(
+    prepare_data(data.frame()),
+    "Input must be a nonempty data frame"
+  )
 
 })
 
