@@ -2,7 +2,17 @@
 
 export(calculate_metrics)
 export(prepare_data)
+export(visualize_data)
 importFrom(Rcpp,sourceCpp)
+importFrom(ggplot2,
+  aes,
+  geom_boxplot,
+  geom_col,
+  geom_histogram,
+  geom_point,
+  ggplot
+)
+importFrom(rlang,.data)
 importFrom(stats,
   median,
   sd,

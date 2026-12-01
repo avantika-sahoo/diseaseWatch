@@ -23,7 +23,9 @@ Config/roxygen2/version: 8.1.1
 LinkingTo: 
     Rcpp
 Imports: 
-    Rcpp
+    ggplot2,
+    Rcpp,
+    rlang
 Suggests: 
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
