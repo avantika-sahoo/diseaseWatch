@@ -11,7 +11,7 @@
 #'   not included in the visualizations.
 #' @returns A ggplot2 object
 #' @importFrom ggplot2 ggplot aes geom_histogram geom_boxplot geom_point
-#'   geom_col
+#'   geom_col geom_sf labs
 #' @importFrom rlang .data
 #' @export
 #' @examples
@@ -70,7 +70,7 @@ visualize_data <- function(df, type = "histogram", x = NULL, y = NULL) {
   }
 
   # Check if y is valid for plots requiring a second category
-  if (type %in% c("scatter", "bar")) {
+  if (type %in% c("scatter", "bar", "choropleth")) {
 
     if (!is.character(y) || length(y) != 1 || anyNA(y)) {
 
@@ -127,7 +127,86 @@ visualize_data <- function(df, type = "histogram", x = NULL, y = NULL) {
 
   }
 
-  # Create choropleth
+  # Create choropleth map
+  if (type == "choropleth") {
+
+    # Column must be either a character or a factor
+    if (!(is.character(df[[x]]) || is.factor(df[[x]]))) {
+
+      stop("Selected x column must contain country names")
+
+    }
+
+    # Additional country code mappings
+    custom_codes <- c(
+      "Micronesia" = "FSM",
+      "CAR" = "CAF",
+      "Saint Martin" = "MAF",
+      "St. Barth" = "BLM"
+    )
+
+    # Convert country names to ISO country codes
+    country_codes <- countrycode::countrycode(
+      as.character(df[[x]]),
+      origin = "country.name",
+      destination = "iso3c",
+      custom_match = custom_codes,
+      warn = FALSE
+    )
+
+    # Get world geographic boundaries
+    world <- rnaturalearth::ne_countries(
+      scale = "medium",
+      type = "map_units",
+      returnclass = "sf"
+    )
+
+    # Identify entries with matching geographic boundaries
+    matched <- !is.na(country_codes) & country_codes %in% world$iso_a3_eh
+
+    # If no countries could be matched, inform the user and halt program
+    if (!any(matched)) {
+
+      stop("No countries could be matched to geographic boundaries")
+
+    }
+
+    # Inform the user about unmatched entries
+    if (any(!matched)) {
+
+      warning("Unmatched geographic entries: ",
+              paste(unique(df[[x]][!matched]), collapse = ", "))
+
+    }
+
+    # Create a data frame for geographic data
+    map_data <- data.frame(
+      iso3c = country_codes[matched],
+      value = df[[y]][matched]
+    )
+
+    # Check for duplicate country codes
+    if (anyDuplicated(map_data$iso3c) > 0) {
+
+      stop("Duplicate country codes found in selected data")
+
+    }
+
+    # Join geographic and numerical data
+    world_joined <- merge(
+      world,
+      map_data,
+      by.x = "iso_a3_eh",
+      by.y = "iso3c",
+      all.x = TRUE
+    )
+
+    # Create choropleth map
+    plot <- ggplot(world_joined) + geom_sf(aes(fill = .data[["value"]])) +
+      labs(fill = y)
+
+  }
+
 
 
   return(plot)

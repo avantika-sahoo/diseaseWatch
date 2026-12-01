@@ -10,7 +10,9 @@ importFrom(ggplot2,
   geom_col,
   geom_histogram,
   geom_point,
-  ggplot
+  geom_sf,
+  ggplot,
+  labs
 )
 importFrom(rlang,.data)
 importFrom(stats,
