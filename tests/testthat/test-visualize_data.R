@@ -224,3 +224,82 @@ test_that("Choropleth rejects duplicate country codes", {
   )
 
 })
+
+test_that("Plot titles and axis labels are applied correctly", {
+
+  # Sample data
+  df <- data.frame(
+    cases = c(100, 200, 300),
+    deaths = c(5, 10, 15)
+  )
+
+  result <- visualize_data(df, type = "scatter", x = "cases", y = "deaths",
+                           title = "Cases and Deaths", x_label = "Total Cases",
+                           y_label = "Total Deaths")
+
+  # Check that custom labels are applied correctly
+  expect_equal(result$labels$title, "Cases and Deaths")
+  expect_equal(result$labels$x, "Total Cases")
+  expect_equal(result$labels$y, "Total Deaths")
+
+})
+
+test_that("Default labels are preserved without customization", {
+
+  # Sample data
+  df <- data.frame(
+    cases = c(100, 200, 300),
+    deaths = c(5, 10, 15)
+  )
+
+  result <- visualize_data(df, type = "scatter", x = "cases", y = "deaths")
+
+  labels <- ggplot2::get_labs(result)
+
+  expect_equal(labels$x, "cases")
+  expect_equal(labels$y, "deaths")
+  expect_null(labels$title)
+
+})
+
+test_that("Custom choropleth titles are applied correctly", {
+
+  # Sample data
+  df <- data.frame(
+    country = c("USA", "India", "France"),
+    cases = c(100, 200, 300)
+  )
+
+  result <- visualize_data(df, type = "choropleth", x = "country", y = "cases",
+                           title = "Worldwide COVID-19 Cases")
+
+  expect_equal(result$labels$title, "Worldwide COVID-19 Cases")
+
+})
+
+test_that("Invalid plot labels are rejected", {
+
+  # Sample data
+  df <- data.frame(cases = c(100, 200, 300))
+
+  # Reject non-character titles and labels
+  expect_error(visualize_data(df, x = "cases", title = 123),
+               "title must be a single character string")
+
+  expect_error(visualize_data(df, x = "cases", x_label = 123),
+               "x_label must be a single character string")
+
+  expect_error(visualize_data(df, x = "cases", y_label = 123),
+               "y_label must be a single character string")
+
+  # Reject multiple labels for single parameter
+  expect_error(visualize_data(df, x = "cases", title = c("Cases", "Deaths")),
+               "title must be a single character string")
+
+  expect_error(visualize_data(df, x = "cases", x_label = c("Cases", "Deaths")),
+               "x_label must be a single character string")
+
+  expect_error(visualize_data(df, x = "cases", y_label = c("Cases", "Deaths")),
+               "y_label must be a single character string")
+
+})
