@@ -12,6 +12,7 @@ test_that("Invalid data frame inputs are rejected", {
 
 test_that("Column names are standardized", {
 
+  # Sample data
   df <- data.frame(
     " Country " = c("USA", "India"),
     "Total Cases" = c(100, 200),
@@ -30,6 +31,7 @@ test_that("Column names are standardized", {
 
 test_that("Leading and trailing whitespace is removed", {
 
+  # Sample data
   df <- data.frame(
     region = c(" USA ", "India ", " South Korea"),
     cases = c(100, 200, 300)
@@ -48,6 +50,7 @@ test_that("Leading and trailing whitespace is removed", {
 
 test_that("Duplicate rows are removed after cleaning", {
 
+  # Sample data
   df <- data.frame(
     region = c("USA", "India", " USA "),
     cases = c(100, 200, 100)
@@ -65,6 +68,7 @@ test_that("Duplicate rows are removed after cleaning", {
 
 test_that("Row names are reset after duplicate removal", {
 
+  # Sample data
   df <- data.frame(
     region = c("USA", "USA", "India"),
     cases = c(100, 100, 200)
@@ -78,6 +82,7 @@ test_that("Row names are reset after duplicate removal", {
 
 test_that("Missing value aliases are standardized", {
 
+  # Sample data
   df <- data.frame(
     region = c("A", "B", "C", "D", "E", "F", "G", "H"),
     cases = c("", " ", "NA", "N/A", "null", NA, "100", "0")
@@ -94,6 +99,7 @@ test_that("Missing value aliases are standardized", {
 
 test_that("Numeric and missing values are preserved", {
 
+  # Sample data
   df <- data.frame(
     cases = c(100, NA, 0, 200)
   )
@@ -106,6 +112,7 @@ test_that("Numeric and missing values are preserved", {
 
 test_that("Numeric text is converted to numeric values", {
 
+  # Sample data
   df <- data.frame(
     cases = c("100", "2,003", NA)
   )
@@ -118,6 +125,7 @@ test_that("Numeric text is converted to numeric values", {
 
 test_that("Nonnumeric character columns are preserved", {
 
+  # Sample data
   df <- data.frame(
     region = c("USA", "India", "South Korea")
   )
@@ -130,6 +138,7 @@ test_that("Nonnumeric character columns are preserved", {
 
 test_that("Mixed character columns are not converted", {
 
+  # Sample data
   df <- data.frame(
     values = c("100", "Unknown", "200")
   )

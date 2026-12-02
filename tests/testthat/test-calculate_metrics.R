@@ -11,6 +11,7 @@ test_that("Invalid data frame inputs are rejected", {
 
 test_that("Numeric columns are automatically selected", {
 
+  # Sample data
   df <- data.frame(
     disease = c("COVID-19", "Influenza"),
     cases = c(100, 200),
@@ -25,6 +26,7 @@ test_that("Numeric columns are automatically selected", {
 
 test_that("Users can select specific numeric columns", {
 
+  # Sample data
   df <- data.frame(
     cases = c(100, 200),
     deaths = c(5, 10),
@@ -45,6 +47,7 @@ test_that("Users can select specific numeric columns", {
 
 test_that("Nonexistent columns are rejected", {
 
+  # Sample data
   df <- data.frame(
     cases = c(100, 200)
   )
@@ -58,6 +61,7 @@ test_that("Nonexistent columns are rejected", {
 
 test_that("Nonnumeric columns are rejected", {
 
+  # Sample data
   df <- data.frame(
     disease = c("COVID-19", "Influenza"),
     cases = c(100, 200)
@@ -72,6 +76,7 @@ test_that("Nonnumeric columns are rejected", {
 
 test_that("Datasets without numeric columns are rejected", {
 
+  # Sample data
   df <- data.frame(
     disease = c("COVID-19", "Influenza")
   )
@@ -85,6 +90,7 @@ test_that("Datasets without numeric columns are rejected", {
 
 test_that("Invalid column arguments are rejected", {
 
+  # Sample data
   df <- data.frame(
     cases = c(100, 200)
   )
@@ -103,6 +109,7 @@ test_that("Invalid column arguments are rejected", {
 
 test_that("Statistics are calculated correctly", {
 
+  # Sample data
   df <- data.frame(
     cases = c(100, 200, 600),
     deaths = c(5, 10, 15)
@@ -110,6 +117,7 @@ test_that("Statistics are calculated correctly", {
 
   result <- calculate_metrics(df)
 
+  # Check accuracy of statistics
   expect_equal(nrow(result), 2)
   expect_equal(result$total, c(900, 30))
   expect_equal(result$mean, c(300, 10))
@@ -123,6 +131,7 @@ test_that("Statistics are calculated correctly", {
 
 test_that("Missing values are handled correctly", {
 
+  # Sample data
   df <- data.frame(
     cases = c(100, NA, 300),
     deaths = c(NA_real_, NA_real_, NA_real_),
