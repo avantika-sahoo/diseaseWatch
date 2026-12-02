@@ -8,6 +8,9 @@
 #'   map, specifies which column contains country names.
 #' @param y Character string for column to visualize on y-axis
 #'   (needed for bar graphs and scatter plots)
+#' @param title Character string for the plot title
+#' @param x_label Character string for the x-axis label
+#' @param y_label Character string for the y-axis label
 #' @description  This function visualizes data of the user's choice, including
 #'   histograms, box plots, scatter plots, bar graphs, and choropleth maps.
 #'   Missing values in the dataset are not included in the visualizations.
@@ -30,7 +33,8 @@
 #'
 #' visualize_data(map_df, type = "choropleth", x = "country", y = "cases")
 
-visualize_data <- function(df, type = "histogram", x = NULL, y = NULL) {
+visualize_data <- function(df, type = "histogram", x = NULL, y = NULL,
+                           title = NULL, x_label = NULL, y_label = NULL) {
 
   # Check that the input is a nonempty data frame
   if (!is.data.frame(df) || nrow(df) == 0) {
@@ -94,6 +98,25 @@ visualize_data <- function(df, type = "histogram", x = NULL, y = NULL) {
     if (!is.numeric(df[[y]])) {
 
       stop("Selected y column must be numeric")
+
+    }
+
+  }
+
+  # Check if plot labels are single text variables
+  labels <- list(title = title, x_label = x_label, y_label = y_label)
+
+  for (label in names(labels)) {
+
+    value <- labels[[label]]
+
+    if (!is.null(value)) {
+
+      if (!is.character(value) || length(value) != 1 || anyNA(value)) {
+
+        stop(label, " must be a single character string")
+
+      }
 
     }
 
@@ -214,7 +237,29 @@ visualize_data <- function(df, type = "histogram", x = NULL, y = NULL) {
 
   }
 
+  # Add plot title
+  if (!is.null(title)) {
 
+    plot <- plot + labs(title = title)
+
+  }
+
+  # Add x-axis and y-axis labels
+  if (type != "choropleth") {
+
+    if (!is.null(x_label)) {
+
+      plot <- plot + labs(x = x_label)
+
+    }
+
+    if (!is.null(y_label)) {
+
+      plot <- plot + labs(y = y_label)
+
+    }
+
+  }
 
   return(plot)
 

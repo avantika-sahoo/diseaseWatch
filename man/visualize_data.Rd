@@ -4,7 +4,15 @@
 \alias{visualize_data}
 \title{Visualize given data}
 \usage{
-visualize_data(df, type = "histogram", x = NULL, y = NULL)
+visualize_data(
+  df,
+  type = "histogram",
+  x = NULL,
+  y = NULL,
+  title = NULL,
+  x_label = NULL,
+  y_label = NULL
+)
 }
 \arguments{
 \item{df}{A nonempty data frame}
@@ -18,6 +26,12 @@ map, specifies which column contains country names.}
 
 \item{y}{Character string for column to visualize on y-axis
 (needed for bar graphs and scatter plots)}
+
+\item{title}{Character string for the plot title}
+
+\item{x_label}{Character string for the x-axis label}
+
+\item{y_label}{Character string for the y-axis label}
 }
 \value{
 A ggplot2 object
