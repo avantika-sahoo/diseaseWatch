@@ -3,7 +3,6 @@
 export(calculate_metrics)
 export(prepare_data)
 export(visualize_data)
-importFrom(Rcpp,sourceCpp)
 importFrom(ggplot2,
   aes,
   geom_boxplot,

@@ -6,5 +6,4 @@
 #' @keywords internal
 "_PACKAGE"
 
-#' @importFrom Rcpp sourceCpp
 NULL
