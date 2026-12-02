@@ -1,14 +1,16 @@
 #' @name visualize_data
 #' @title Visualize given data
 #' @param df A nonempty data frame
-#' @param type Character string for the type of visualization graph
-#' @param x Character string for column to visualize on x-axis
+#' @param type Character string for the type of visualization graph. Supported
+#'   types are "histogram", "box", "scatter", "bar", and "choropleth". Default
+#'   type is "histogram".
+#' @param x Character string for column to visualize on x-axis. For choropleth
+#'   map, specifies which column contains country names.
 #' @param y Character string for column to visualize on y-axis
 #'   (needed for bar graphs and scatter plots)
 #' @description  This function visualizes data of the user's choice, including
-#'   histograms, box plots, scatter plots, bar graphs, and choropleth maps. This
-#'   function defaults to using a histogram. Missing values in the dataset are
-#'   not included in the visualizations.
+#'   histograms, box plots, scatter plots, bar graphs, and choropleth maps.
+#'   Missing values in the dataset are not included in the visualizations.
 #' @returns A ggplot2 object
 #' @importFrom ggplot2 ggplot aes geom_histogram geom_boxplot geom_point
 #'   geom_col geom_sf labs
@@ -22,6 +24,11 @@
 #' )
 #'
 #' visualize_data(df, type = "histogram", x = "cases")
+#'
+#'   map_df <- data.frame(country = c("USA", "India", "France"),
+#'   cases = c(100, 200, 300))
+#'
+#' visualize_data(map_df, type = "choropleth", x = "country", y = "cases")
 
 visualize_data <- function(df, type = "histogram", x = NULL, y = NULL) {
 

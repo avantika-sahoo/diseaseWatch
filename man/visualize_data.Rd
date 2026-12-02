@@ -9,9 +9,12 @@ visualize_data(df, type = "histogram", x = NULL, y = NULL)
 \arguments{
 \item{df}{A nonempty data frame}
 
-\item{type}{Character string for the type of visualization graph}
+\item{type}{Character string for the type of visualization graph. Supported
+types are "histogram", "box", "scatter", "bar", and "choropleth". Default
+type is "histogram".}
 
-\item{x}{Character string for column to visualize on x-axis}
+\item{x}{Character string for column to visualize on x-axis. For choropleth
+map, specifies which column contains country names.}
 
 \item{y}{Character string for column to visualize on y-axis
 (needed for bar graphs and scatter plots)}
@@ -21,9 +24,8 @@ A ggplot2 object
 }
 \description{
 This function visualizes data of the user's choice, including
-histograms, box plots, scatter plots, bar graphs, and choropleth maps. This
-function defaults to using a histogram. Missing values in the dataset are
-not included in the visualizations.
+histograms, box plots, scatter plots, bar graphs, and choropleth maps.
+Missing values in the dataset are not included in the visualizations.
 }
 \examples{
 df <- data.frame(
@@ -33,4 +35,9 @@ df <- data.frame(
 )
 
 visualize_data(df, type = "histogram", x = "cases")
+
+  map_df <- data.frame(country = c("USA", "India", "France"),
+  cases = c(100, 200, 300))
+
+visualize_data(map_df, type = "choropleth", x = "country", y = "cases")
 }
