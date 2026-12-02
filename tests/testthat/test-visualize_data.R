@@ -11,6 +11,7 @@ test_that("Invalid data frame inputs are rejected", {
 
 test_that("Unsupported visualization types are rejected", {
 
+  # Sample data
   df <- data.frame(cases = c(100, 200, 300))
 
   expect_error(
@@ -22,6 +23,7 @@ test_that("Unsupported visualization types are rejected", {
 
 test_that("Invalid column selections are rejected", {
 
+  # Sample data
   df <- data.frame(
     cases = c(100, 200, 300),
     disease = c("COVID-19", "Influenza", "Measles")
@@ -138,5 +140,87 @@ test_that("Bar chart is generated correctly", {
   # Check that bar chart values are correct
   built <- ggplot2::ggplot_build(result)
   expect_equal(built$data[[1]]$y, df$cases)
+
+})
+
+test_that("Choropleth map is generated correctly", {
+
+  # Sample data
+  df <- data.frame(
+    country = c("USA", "India", "France"),
+    cases = c(100, 200, 300)
+  )
+
+  result <- visualize_data(
+    df, type = "choropleth", x = "country", y = "cases"
+  )
+
+  # Check if ggplot object is returned
+  expect_true(inherits(result, "ggplot"))
+
+  # Check that plot is choropleth map
+  expect_true(inherits(result$layers[[1]]$geom, "GeomSf"))
+
+  # Check that geographic data is retained
+  expect_true(inherits(result$data, "sf"))
+
+  # Check that choropleth values are correct
+  expect_equal( result$data$value[result$data$iso_a3_eh == "USA"], 100)
+  expect_equal(result$data$value[result$data$iso_a3_eh == "IND"], 200)
+  expect_equal(result$data$value[result$data$iso_a3_eh == "FRA"], 300)
+
+})
+
+test_that("Unmatched geographic entries generate a warning", {
+
+  # Sample data
+  df <- data.frame(
+    country = c("USA", "Diamond Princess"),
+    cases = c(100, 200)
+  )
+
+  expect_warning(visualize_data(df, type = "choropleth", x = "country",
+                                y = "cases"), "Unmatched geographic entries")
+
+})
+
+test_that("Choropleth requires column with country names", {
+
+  # Sample data
+  df <- data.frame(
+    country = c(1, 2, 3),
+    cases = c(100, 200, 300)
+  )
+
+  expect_error(
+    visualize_data(df, type = "choropleth", x = "country", y = "cases"),
+    "Selected x column must contain country names")
+
+})
+
+test_that("Choropleth rejects data with no matching countries", {
+
+  # Sample data
+  df <- data.frame(
+    country = c("Diamond Princess", "MS Zaandam"),
+    cases = c(100, 200)
+  )
+
+  expect_error(visualize_data(df, type = "choropleth", x = "country", y = "cases"),
+               "No countries could be matched to geographic boundaries")
+
+})
+
+test_that("Choropleth rejects duplicate country codes", {
+
+  # Sample data
+  df <- data.frame(
+    country = c("USA", "United States"),
+    cases = c(100, 200)
+  )
+
+  expect_error(visualize_data(df, type = "choropleth", x = "country", y = "cases"),
+               "Duplicate country codes found in selected data"
+  )
 
 })
