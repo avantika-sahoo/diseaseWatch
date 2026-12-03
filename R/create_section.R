@@ -8,7 +8,7 @@
 #'   report. Sections must include a section heading. Optional additions
 #'   to a section include plots and text. The resulting section can be passed
 #'   into generate_report()
-#' @returns A list containing the section heading, list optional plots, and
+#' @returns A list containing the section heading, optional plots, and
 #'   optional text
 #' @export
 #' @examples
