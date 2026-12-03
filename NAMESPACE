@@ -2,6 +2,7 @@
 
 export(calculate_metrics)
 export(create_section)
+export(generate_report)
 export(prepare_data)
 export(visualize_data)
 importFrom(ggplot2,
