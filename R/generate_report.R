@@ -36,21 +36,12 @@ generate_report <- function(df, title = "Infectious Disease Analysis Report",
   validate_dataframe(df)
 
   # Check that the text parameters are text
-  text_inputs <- list(title = title, author = author,
-                      output_file = output_file)
+  text_inputs <- list(title = title, author = author, output_file = output_file)
 
-  for (input in names(text_inputs))
-  {
-    value <- text_inputs[[input]]
+  for (input in names(text_inputs)) {
 
-    if (!is.null(value))
-    {
-      if (!is.character(value) || length(value) != 1 || anyNA(value) ||
-          !nzchar(trimws(value)))
-      {
-        stop(input, " must be a nonempty character string")
-      }
-    }
+    validate_string(text_inputs[[input]], input, allow_null = TRUE)
+
   }
 
   # Check that title and output file name are given

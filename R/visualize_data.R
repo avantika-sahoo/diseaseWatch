@@ -104,18 +104,8 @@ visualize_data <- function(df, type = "histogram", x = NULL, y = NULL,
 
   for (label in names(labels)) {
 
-    value <- labels[[label]]
-
-    if (!is.null(value)) {
-
-      if (!is.character(value) || length(value) != 1 || anyNA(value)) {
-
-        stop(label, " must be a single character string")
-
-      }
-
-    }
-
+    validate_string(labels[[label]], label, allow_null = TRUE,
+                    allow_empty = TRUE)
   }
 
   # Create histogram

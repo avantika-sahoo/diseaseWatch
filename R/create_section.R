@@ -22,11 +22,7 @@
 create_section <- function(heading, plot = NULL, text = NULL) {
 
   # Check that heading is a nonempty character string
-  if (!is.character(heading) || length(heading) != 1 || anyNA(heading) ||
-      !nzchar(trimws(heading)))
-  {
-    stop("Heading must be a nonempty character string")
-  }
+  validate_string(heading, "Heading")
 
   # Validate the optional plots
   if (!is.null(plot)) {
@@ -45,14 +41,7 @@ create_section <- function(heading, plot = NULL, text = NULL) {
   }
 
   # Check that text is a nonempty character string
-  if (!is.null(text))
-  {
-    if (!is.character(text) || length(text) != 1 || anyNA(text) ||
-        !nzchar(trimws(text)))
-    {
-      stop("Text must be a nonempty character string")
-    }
-  }
+  validate_string(text, "Text", allow_null = TRUE)
 
   # Create the section
   section <- list(heading = heading, plot = plot, text = text)
