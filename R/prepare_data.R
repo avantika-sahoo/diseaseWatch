@@ -18,11 +18,7 @@
 prepare_data <- function(df) {
 
   # Check that the input is a nonempty data frame
-  if (!is.data.frame(df) || nrow(df) == 0) {
-
-    stop("Input must be a nonempty data frame")
-
-  }
+  validate_dataframe(df)
 
   # Standardize column names
   names(df) <- tolower(trimws(names(df)))

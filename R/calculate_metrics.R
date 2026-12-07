@@ -20,11 +20,7 @@
 calculate_metrics <- function(df, columns = NULL) {
 
   # Check that the input is a nonempty data frame
-  if (!is.data.frame(df) || nrow(df) == 0) {
-
-    stop("Input must be a nonempty data frame")
-
-  }
+  validate_dataframe(df)
 
   # Select all numeric columns if none are specified
   if (is.null(columns)) {

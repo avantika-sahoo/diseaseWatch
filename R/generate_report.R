@@ -33,10 +33,7 @@ generate_report <- function(df, title = "Infectious Disease Analysis Report",
                             output_file = "report.html") {
 
   # Check input is a nonempty data frame
-  if (!is.data.frame(df) || nrow(df) == 0)
-  {
-    stop("Input must be a nonempty data frame")
-  }
+  validate_dataframe(df)
 
   # Check that the text parameters are text
   text_inputs <- list(title = title, author = author,

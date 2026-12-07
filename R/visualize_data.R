@@ -37,11 +37,7 @@ visualize_data <- function(df, type = "histogram", x = NULL, y = NULL,
                            title = NULL, x_label = NULL, y_label = NULL) {
 
   # Check that the input is a nonempty data frame
-  if (!is.data.frame(df) || nrow(df) == 0) {
-
-    stop("Input must be a nonempty data frame")
-
-  }
+  validate_dataframe(df)
 
   # Supported visualization types
   supported_types <- c("histogram", "box", "scatter", "bar", "choropleth")
