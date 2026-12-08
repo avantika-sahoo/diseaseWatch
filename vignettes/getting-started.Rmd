@@ -71,7 +71,7 @@ We can see that many numerical variables are stored as character strings. These 
 
 ### Cleaning the Dataset
 
-We use `prepare_data()` to clean the dataset and store the cleaned dataset into a new dataframe, as follows: 
+We use `prepare_data()` to clean the dataset and store the cleaned dataset into a new dataframe. We pass the data frame into the function as follows: 
 
 ```{r clean-data}
 covid_clean <- prepare_data(covid_worldwide)
@@ -133,7 +133,7 @@ calculate_metrics(covid_clean)
 However, some numerical columns may not be relevant for statistical analysis.
 For example, in this dataset, `serial_number` is a numerical identifier for countries. Therefore, it is not a useful for analyzing disease characteristics.
 
-You can specify which numerical variables to analyze using the `columns` parameter. In this case, we only want to calculate the metrics for the total cases and the total deaths.
+You can specify which numerical variables to analyze using the `columns` parameter, which takes in character strings. In this case, we only want to calculate the metrics for the total cases and the total deaths.
 
 ```{r selected-metrics}
 metrics <- calculate_metrics(
@@ -146,5 +146,164 @@ metrics
 
 As seen above, we have calculated the statistics for only the total cases and total deaths.
 
+## Data Visualization
+
+Data visualization allows people to discover patterns, find outliers, and understand complex relationships quickly. 
+
+The `visualize_data()` function allows users to create any of the following five visualization types:
+
+- Histogram (`histogram`)
+- Boxplot (`box`)
+- Scatterplot (`scatter`)
+- Bar graph (`bar`)
+- Choropleth map (`choropleth`)
+
+### Function Parameters
+
+You can see the details for the function parameters below.
+
+| Parameter | Description | Default | Data Type
+|---|---|---|---|
+| `df` | Data frame containing the data to visualize. | Required | Data frame |
+| `type` | Type of visualization to generate. | `"histogram"` | Character |
+| `x` | Name of the primary variable to visualize. | `NULL` | Character |
+| `y` | Name of the secondary variable, when required by the visualization type. | `NULL` | Character |
+| `title` | Title for the visualization. | `NULL` | Character |
+| `x_label` | Label for the x-axis. | `NULL` | Character |
+| `y_label` | Label for the y-axis. | `NULL` | Character |
+
+The requirements for the `x` and `y` parameters depend on the selected visualization type.
+
+| Visualization | `x` | `y` |
+|---|---|---|
+| Histogram | Column with numerical values | Not required |
+| Boxplot | Column with numerical values | Not required |
+| Scatterplot | Column with numerical values | Column with numerical values |
+| Bar graph | Column with categorical values | Column with numerical values |
+| Choropleth map | Column with country names (as characters or factors) | Column with numerical values |
+
+Categorical values represent distinct groups or categories, such as country names or disease types. The `title`, `x_label`, and `y_label` parameters are optional. Axis label customization does not apply to choropleth maps.
+
+Each visualization is returned as a ggplot object.
+
+### Histogram
+
+A histogram shows the distribution of numerical data by grouping the data into different ranges, or "bins". 
+
+A histogram requires one numerical column, specified by its name in the `x` parameter. 
+
+In this case, we will show the distribution of the total cases.
+
+```{r histogram, fig.width=7, fig.height=4}
+p_histogram <- visualize_data(
+  covid_clean,
+  type = "histogram",
+  x = "total_cases",
+  title = "Distribution of Reported COVID-19 Cases",
+  x_label = "Total Cases",
+  y_label = "Frequency"
+)
+
+p_histogram
+```
+
+### Boxplot
+
+A boxplot visualizes numerical data by showing its spread, central value, and outliers using quartiles. 
+
+A boxplot requires one numerical column, specified by its name in the `x` parameter.
+
+In this case, we will create a boxplot of the total deaths.
+
+```{r boxplot, fig.width=7, fig.height=4}
+p_boxplot <- visualize_data(
+  covid_clean,
+  type = "box",
+  x = "total_deaths",
+  title = "Distribution of Reported COVID-19 Deaths",
+  x_label = "Total Deaths"
+)
+
+p_boxplot + ggplot2::scale_x_log10()
+```
+
+### Scatter Plot
+
+A scatter plot uses dots to show the relationship between two numerical variables. Each dot's position on the X and Y-axis represent the dot's X and Y values. 
+
+A scatter plot requires two numerical columns, specified by their names in the `x` and `y` parameters. 
+
+In this instance, we will create a scatter plot to show the relationship between total cases and total deaths.
+
+```{r scatterplot, fig.width=7, fig.height=5}
+p_scatter <- visualize_data(
+  covid_clean,
+  type = "scatter",
+  x = "total_cases",
+  y = "total_deaths",
+  title = "Relationship Between COVID-19 Cases and Deaths",
+  x_label = "Total Cases",
+  y_label = "Total Deaths"
+)
+
+p_scatter
+```
+
+### Bar Graph
+
+Bar graphs are used to compare values across different categories. A bar graph has rectangular bars where their lengths are proportional to their values.
+
+A bar graph requires one categorical column, specified by its name in the `x` parameter. It also requires one numerical column, specified by its name in the `y` parameter.
+
+In this example, we will create a bar graph of five countries with the highest reported cases. 
+
+First, we will get the top five countries with the highest reported cases and store them in a data frame.
+
+```{r select-countries}
+top_five <- head(
+  covid_clean[order(covid_clean$total_cases,
+                    decreasing = TRUE), ],
+  5
+)
+```
+
+Now, we can create the bar graph.
+
+```{r bar-chart, fig.width=7, fig.height=5}
+p_bar <- visualize_data(
+  top_five,
+  type = "bar",
+  x = "country",
+  y = "total_cases",
+  title = "Five Countries with the Highest Reported Cases",
+  x_label = "Country",
+  y_label = "Total Cases"
+)
+
+p_bar
+```
+
+### Choropleth Map
+
+A choropleth map uses colors and shades to represent values across different geographical regions. 
+
+Country names are converted to ISO country codes and matched to geographic boundaries of the world map. Geographic entries that cannot be matched to map boundaries trigger a warning and are excluded from the visualization. Regions displayed that are gray represent areas without data. 
+
+
+The choropleth map requires one column containing country names, specified by the column name in the `x` parameter. It also requires one numerical column, specified by its name in the `y` parameter.
+
+In this example, we will create a choropleth map of the distribution of the total cases around the world. 
+
+```{r choropleth, fig.width=8, fig.height=5}
+p_map <- visualize_data(
+  covid_clean,
+  type = "choropleth",
+  x = "country",
+  y = "total_cases",
+  title = "Worldwide Distribution of Reported COVID-19 Cases"
+)
+
+p_map
+```
 
 
