@@ -1,0 +1,50 @@
+---
+title: "Getting Started with diseaseWatch"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting Started with diseaseWatch}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(diseaseWatch)
+```
+
+## Introduction
+
+The R package `diseaseWatch` is designed to assist public health analysts and
+researchers conduct data analysis on infectious disease data. The package provides functions to prepare data, calculate statistics, create data visualizations, and generate HTML reports. 
+
+The functions provided in this package are:
+
+- `prepare_data()`: Cleans and standardizes input data.
+- `calculate_metrics()`: Calculates descriptive statistics for selected numerical       variables.
+- `visualize_data()`: Creates plots for selected data.
+- `create_section()`: Creates custom report sections containing plots and text.
+- `generate_report()`: Combines disease statistics and custom sections into an HTML report.
+
+This vignette will walk you through the package functionality using COVID-19 data.
+
+## Example Dataset
+
+The `covid_worldwide` dataset is included with the diseaseWatch package. It contains 231 observations and eight variables related to the country or location: the serial number, name, total cases, total deaths, total recoveries, active cases, total COVID tests, and population.
+
+The dataset was obtained from [COVID Cases and Deaths Worldwide](https://www.kaggle.com/datasets/themrityunjaypathak/covid-cases-and-deaths-worldwide) on Kaggle.
+
+You can use the following code to display the dimensions and the head of the dataset.
+
+```{r dataset}
+dim(covid_worldwide)
+head(covid_worldwide)
+```
+
+
+
