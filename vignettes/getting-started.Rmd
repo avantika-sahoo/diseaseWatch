@@ -87,7 +87,7 @@ After cleaning, we can examine the structure of the resulting data frame.
 str(covid_clean)
 ```
 
-The column names have been standardized, and numerical variables are now stored as numeric types.
+The column names have been standardized to be in a specific format, and the numerical variables are now stored as numeric types.
 
 ### Examining Missing Values
 
@@ -103,5 +103,48 @@ data.frame(
 ```
 
 Missing value indicators that were previously stored as character strings are now recognized as missing values in R. 
+
+## Statistical Analysis
+
+After preparing the dataset, we can use `calculate_metrics()` to calculate statistics for the data.
+
+The function calculates seven statistics for each selected variable:
+
+- Total
+- Mean
+- Median
+- Minimum
+- Maximum
+- Standard deviation
+- Variance
+
+The results are returned as a data frame, where each row represents a variable and each column represents a statistic.
+
+### Default Column Selection
+
+By default, `calculate_metrics()` analyzes all numerical columns in the supplied data frame.
+
+```{r all-metrics}
+calculate_metrics(covid_clean)
+```
+
+### Specific Column Selection
+
+However, some numerical columns may not be relevant for statistical analysis.
+For example, in this dataset, `serial_number` is a numerical identifier for countries. Therefore, it is not a useful for analyzing disease characteristics.
+
+You can specify which numerical variables to analyze using the `columns` parameter. In this case, we only want to calculate the metrics for the total cases and the total deaths.
+
+```{r selected-metrics}
+metrics <- calculate_metrics(
+  covid_clean,
+  columns = c("total_cases", "total_deaths")
+)
+
+metrics
+```
+
+As seen above, we have calculated the statistics for only the total cases and total deaths.
+
 
 
