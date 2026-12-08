@@ -306,4 +306,90 @@ p_map <- visualize_data(
 p_map
 ```
 
+## Creating Custom Report Sections
+
+The `create_section()` function allows users to organize their analysis into custom sections to use in the report. Each section must contain a heading. Users can choose to have sections contain one or more visualizations and/or text.
+
+### Function Parameters
+
+| Parameter | Description | Default | Data Type |
+|---|---|---|---|
+| `heading` | Heading displayed at the beginning of the section. | Required | Character |
+| `plot` | Visualization(s) to include in the section. | `NULL` | ggplot object or list of ggplot objects |
+| `text` | Text to include in the section. | `NULL` | Character |
+
+The `heading` parameter is required, while `plot` and `text` are optional.
+
+Both `heading` and `text` must be single, nonempty character strings.
+
+The `plot` parameter accepts either a single ggplot object or a list of ggplot objects, allowing users to include multiple visualizations in the same section
+
+The function returns a list containing the heading, visualizations, and text. This list can then be supplied to `generate_report()` as part of a customized report.
+
+### Creating a Section with Only Text
+
+Users can create sections without visualizations, which is useful for providing background information, discussing limitations, and summarizing findings.
+
+```{r text-only-section}
+section1 <- create_section(
+  heading = "Dataset Information",
+  text = paste(
+    "The dataset provides information on COVID-19 data.", 
+    "It contains 231 observations and eight variables",
+    "related to the country or location: the serial number,",
+    "name, total cases, total deaths, total recoveries,",
+    "active cases, total COVID tests, and population."
+  )
+)
+```
+
+### Creating a Section with One Visualization
+
+The following example creates a report section containing the histogram we created earlier of the distribution of the total cases, along with analysis of the plot. 
+
+```{r single-plot-section}
+section2 <- create_section(
+  heading = "Distribution of COVID-19 Cases",
+  plot = p_histogram,
+  text = paste(
+    "The distribution of reported COVID-19 cases is",
+    "right-skewed, with a small number of countries",
+    "reporting much higher case counts."
+  )
+)
+```
+
+### Creating a Section with Multiple Visualizations
+
+Multiple related visualizations can be included in the same section by passing a list of ggplot objects. 
+
+The following example creates a section that contains both the bar graph and the choropleth map we created earlier. It also contains analysis of the two plots.
+
+```{r multiple-plot-section}
+section3 <- create_section(
+  heading = "Geographic Comparison of COVID-19 Cases",
+  plot = list(p_bar, p_map),
+  text = paste(
+    "Reported COVID-19 case counts vary across countries.",
+    "The bar chart compares the five countries with the",
+    "highest reported case counts, while the choropleth",
+    "map displays the worldwide distribution of the cases."
+  )
+)
+```
+
+### Combining Report Sections
+
+The individual sections can be combined into a list to prepare them for report generation.
+
+```{r combine-sections}
+report_sections <- list(
+  section1,
+  section2,
+  section3
+)
+```
+
+The order of the sections in the list determines their order in the generated report.
+
 
