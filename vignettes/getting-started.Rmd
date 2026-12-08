@@ -14,7 +14,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-```{r setup}
+```{r vignette-setup}
 library(diseaseWatch)
 ```
 
@@ -150,7 +150,7 @@ As seen above, we have calculated the statistics for only the total cases and to
 
 Data visualization allows people to discover patterns, find outliers, and understand complex relationships quickly. 
 
-The `visualize_data()` function allows users to create any of the following five visualization types:
+The `visualize_data()` function lets you create any of the following five visualization types:
 
 - Histogram (`histogram`)
 - Boxplot (`box`)
@@ -308,7 +308,7 @@ p_map
 
 ## Creating Custom Report Sections
 
-The `create_section()` function allows users to organize their analysis into custom sections to use in the report. Each section must contain a heading. Users can choose to have sections contain one or more visualizations and/or text.
+The `create_section()` function allows you to organize your analyses into custom sections to use in the report. Each section must contain a heading. You can choose to have sections contain one or more visualizations and/or text.
 
 ### Function Parameters
 
@@ -328,7 +328,7 @@ The function returns a list containing the heading, visualizations, and text. Th
 
 ### Creating a Section with Only Text
 
-Users can create sections without visualizations, which is useful for providing background information, discussing limitations, and summarizing findings.
+You can create sections without visualizations, which is useful for providing background information, discussing limitations, and summarizing findings.
 
 ```{r text-only-section}
 section1 <- create_section(
@@ -392,4 +392,79 @@ report_sections <- list(
 
 The order of the sections in the list determines their order in the generated report.
 
+## Report Generation
+
+The `generate_report()` function allows users to combine data statistics, visualizations, and text into an HTML report.
+
+### Function Parameters
+
+| Parameter | Description | Default | Data Type |
+|---|---|---|---|
+| `df` | Data frame containing the data to analyze. | Required | Data frame |
+| `title` | Title of the report. | `"Infectious Disease Analysis Report"` | Character |
+| `author` | Name of the report author. | `NULL` | Character |
+| `columns` | Names of the numerical columns to include in the statistical analysis. | `NULL` | Character |
+| `include_metrics` | Whether to include descriptive statistics in the report or not. | `TRUE` | Logical |
+| `sections` | Sections to include in the report. | `NULL` | List of sections |
+| `output_file` | File path for the generated HTML report. | `"report.html"` | Character |
+
+When `columns` is set to `NULL`, statistics are calculated for all numerical columns.
+
+When `include_metrics` is set to `FALSE`, statistics are excluded from the report.
+
+The `sections` parameter accepts a list of sections constructed using `create_section()`.
+
+The output file must have an `.html` extension, and its destination directory must already exist.
+
+The function requires Pandoc to generate the HTML report. The function returns the file path of the generated report document.
+
+### Generating a Customized Report
+
+You can create a comprehensive report by including custom sections containing visualizations and text.
+
+The following example combines the cleaned COVID-19 dataset (covid_clean), selected columns for statistics (total_cases and total_deaths), and the section list (report_sections) created in the previous part of this vignette.
+
+```{r customized-report}
+custom_report <- generate_report(
+  covid_clean,
+  title = "COVID-19 Analysis Report",
+  author = "Jane Doe",
+  columns = c("total_cases", "total_deaths"),
+  include_metrics = TRUE,
+  sections = report_sections,
+  output_file = file.path(tempdir(), "covid_report.html")
+)
+```
+
+The generated report contains:
+
+- Report title, author, and generation date.
+- Descriptive statistics for reported cases and deaths.
+- Information about the COVID-19 dataset.
+- Distribution of COVID-19 cases.
+- Geographic comparison of COVID-19 cases.
+
+You can open the report in your default web browser using the following command in your R console.
+
+```{r open-report, eval=FALSE}
+browseURL(custom_report)
+```
+
+Note that this vignette save reports in a temporary directory. If you wish to keep your report, you should specify a permanent file path using the `output_file` parameter.
+
+### Example Report
+
+An example COVID-19 analysis report is included with the diseaseWatch package to demonstrate the output of `generate_report()` from this vignette.
+
+You can access the example report and open it in your web browser by entering the code below in your R console.
+
+```{r example-report, eval=FALSE}
+example_report <- system.file(
+  "extdata",
+  "covid_report.html",
+  package = "diseaseWatch"
+)
+
+browseURL(example_report)
+```
 
