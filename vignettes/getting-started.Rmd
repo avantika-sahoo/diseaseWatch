@@ -39,12 +39,69 @@ The `covid_worldwide` dataset is included with the diseaseWatch package. It cont
 
 The dataset was obtained from [COVID Cases and Deaths Worldwide](https://www.kaggle.com/datasets/themrityunjaypathak/covid-cases-and-deaths-worldwide) on Kaggle.
 
-You can use the following code to display the dimensions and the head of the dataset.
+We can use the following code to display the dimensions and the head of the dataset.
 
 ```{r dataset}
 dim(covid_worldwide)
 head(covid_worldwide)
 ```
 
+## Data Preparation
+
+Before conducting data analysis, we should make sure that the dataset is in an appropriate format. Raw datasets may contain inconsistent column names, duplicate values, missing values, and numerical values stored as character strings.
+
+The `prepare_data()` function performs the following operations:
+
+- Standardizes column names.
+- Removes unnecessary whitespace.
+- Converts missing values to `NA`.
+- Converts numerical values stored as character strings to numeric types.
+- Removes duplicate observations.
+- Renumbers rows to be in ascending order, starting from 1
+
+### Examining the Original Dataset
+
+Before cleaning the dataset, we can examine its structure using the `str()` function.
+
+```{r original-structure}
+str(covid_worldwide)
+```
+
+We can see that many numerical variables are stored as character strings. These variables need to be converted to numeric types to perform statistical analysis.
+
+### Cleaning the Dataset
+
+We use `prepare_data()` to clean the dataset and store the cleaned dataset into a new dataframe, as follows: 
+
+```{r clean-data}
+covid_clean <- prepare_data(covid_worldwide)
+
+head(covid_clean)
+```
+
+### Examining New Structure
+
+After cleaning, we can examine the structure of the resulting data frame.
+
+```{r cleaned-structure}
+str(covid_clean)
+```
+
+The column names have been standardized, and numerical variables are now stored as numeric types.
+
+### Examining Missing Values
+
+The following code displays the number of missing values in each column before and after preparing the data.
+
+```{r missing-values}
+data.frame(
+  variable = names(covid_clean),
+  before = colSums(is.na(covid_worldwide)),
+  after = colSums(is.na(covid_clean)),
+  row.names = NULL
+)
+```
+
+Missing value indicators that were previously stored as character strings are now recognized as missing values in R. 
 
 
