@@ -34,18 +34,11 @@ The original dataset can be found on Kaggle:
 ## Functions
 The functions provided in this package are:
 
-| Function | Description |
-|---|---|
-| `prepare_data()` | Cleans and standardizes datasets, handles missing values, 
-  converts numerical data types, and removes duplicate values. |
-| `calculate_metrics()` | Calculates statistics for selected numerical 
-  columns. |
-| `visualize_data()` | Generates histograms, box plots, scatter plots, 
-  bar charts, and choropleth maps. |
-| `create_section()` | Creates custom report sections containing visualizations 
-  and text. |
-| `generate_report()` | Combines disease statistics and custom sections into an 
-  HTML report. |
+- `prepare_data()`: Cleans and standardizes input data.
+- `calculate_metrics()`: Calculates descriptive statistics for selected numerical variables.
+- `visualize_data()`: Creates plots for selected data.
+- `create_section()`: Creates custom report sections containing plots and text.
+- `generate_report()`: Combines disease statistics and custom sections into an HTML report.
 
 ## Examples
 
