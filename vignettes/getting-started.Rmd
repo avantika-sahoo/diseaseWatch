@@ -207,13 +207,13 @@ p_histogram <- visualize_data(
 p_histogram
 ```
 
-### Boxplot
+### Box plot
 
-A boxplot visualizes numerical data by showing its spread, central value, and outliers using quartiles. 
+A box plot visualizes numerical data by showing its spread, central value, and outliers using quartiles. 
 
-A boxplot requires one numerical column, specified by its name in the `x` parameter.
+A box plot requires one numerical column, specified by its name in the `x` parameter.
 
-In this case, we will create a boxplot of the total deaths.
+In this case, we will create a box plot of the total deaths.
 
 ```{r boxplot, fig.width=7, fig.height=4}
 p_boxplot <- visualize_data(
@@ -416,7 +416,7 @@ The `sections` parameter accepts a list of sections constructed using `create_se
 
 The output file must have an `.html` extension, and its destination directory must already exist.
 
-The function requires Pandoc to generate the HTML report. The function returns the file path of the generated report document.
+The function returns the file path of the generated report document.
 
 ### Generating a Customized Report
 
