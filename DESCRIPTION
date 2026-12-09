@@ -10,11 +10,11 @@ Authors@R: c(
     )
   )
 Description: Tools for cleaning, analyzing, and visualizing infectious disease 
-    data. This package provides functions to assist public health analysts in
-    calculating disease metrics, identifying trends, and generating
-    consolidated reports. Expected input is a tabular dataset containing
-    reporting dates, geographic regions, recorded case counts, and population
-    sizes.
+    data. Functionality includes standardizing data, handling missing values,
+    removing duplicates, calculating metrics, and creating histograms, boxplots, 
+    scatter plots, bar graphs, and choropleth maps. Contains functions to 
+    combine statistical results, visualizations, and text into HTML reports. 
+    Provides a worldwide COVID-19 dataset.
 License: GPL (>= 3)
 Encoding: UTF-8
 LazyData: true
@@ -28,10 +28,11 @@ Imports:
     rmarkdown,
     rnaturalearth,
     rnaturalearthdata,
-    sf
+    sf,
+    stats
 Suggests: 
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 Depends: 
-    R (>= 3.5)
+    R (>= 4.6.1)
 VignetteBuilder: knitr
