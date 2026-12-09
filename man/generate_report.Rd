@@ -49,5 +49,6 @@ df <- data.frame(
 
 disease_report <- generate_report(df, title = "Analysis Report",
                                     author = "Jane Doe",
-                                    output_file = "disease_report.html")
+                                    output_file = file.path(tempdir(),
+                                    "disease_report.html"))
 }

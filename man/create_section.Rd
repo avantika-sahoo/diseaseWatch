@@ -7,12 +7,12 @@
 create_section(heading, plot = NULL, text = NULL)
 }
 \arguments{
+\item{heading}{Character string for the plot title}
+
 \item{plot}{An optional ggplot object or list of ggplot objects to include
 in the section}
 
 \item{text}{An optional character string for text within a section}
-
-\item{title}{Character string for the plot title}
 }
 \value{
 A list containing the section heading, optional plots, and
@@ -25,10 +25,20 @@ to a section include plots and text. The resulting section can be passed
 into generate_report()
 }
 \examples{
-section1 <- create_section(heading = "Distribution of Cases",
-                            plot = histogram,
-                            text = "The distribution of cases is right-skewed.")
-section2 <- create_section(heading = "Distribution of Cases",
-                            plot = list(scatter, histogram),
-                            text = "Both visualizations show skewness")
+covid_clean <- prepare_data(covid_worldwide)
+
+p_histogram <- visualize_data(
+  covid_clean,
+  type = "histogram",
+  x = "total_cases",
+  title = "Distribution of Reported COVID-19 Cases",
+  x_label = "Total Cases",
+  y_label = "Frequency"
+)
+
+section1 <- create_section(
+  heading = "Distribution of COVID-19 Cases",
+  plot = p_histogram,
+  text = "The distribution of COVID-19 cases is right-skewed."
+)
 }

@@ -1,6 +1,6 @@
 #' @name create_section
 #' @title Create a section for the report
-#' @param title Character string for the plot title
+#' @param heading Character string for the plot title
 #' @param plot An optional ggplot object or list of ggplot objects to include
 #'   in the section
 #' @param text An optional character string for text within a section
@@ -12,12 +12,22 @@
 #'   optional text
 #' @export
 #' @examples
-#' section1 <- create_section(heading = "Distribution of Cases",
-#'                             plot = histogram,
-#'                             text = "The distribution of cases is right-skewed.")
-#' section2 <- create_section(heading = "Distribution of Cases",
-#'                             plot = list(scatter, histogram),
-#'                             text = "Both visualizations show skewness")
+#' covid_clean <- prepare_data(covid_worldwide)
+#'
+#' p_histogram <- visualize_data(
+#'   covid_clean,
+#'   type = "histogram",
+#'   x = "total_cases",
+#'   title = "Distribution of Reported COVID-19 Cases",
+#'   x_label = "Total Cases",
+#'   y_label = "Frequency"
+#' )
+#'
+#' section1 <- create_section(
+#'   heading = "Distribution of COVID-19 Cases",
+#'   plot = p_histogram,
+#'   text = "The distribution of COVID-19 cases is right-skewed."
+#' )
 
 create_section <- function(heading, plot = NULL, text = NULL) {
 

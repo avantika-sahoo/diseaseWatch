@@ -4,6 +4,11 @@
 #' infectious disease surveillance data.
 #'
 #' @keywords internal
+#'
+#' @import knitr
+#' @import rnaturalearthdata
+#' @import sf
+#'
 "_PACKAGE"
 
 NULL

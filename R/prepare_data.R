@@ -10,7 +10,8 @@
 #' df <- data.frame(
 #'   "Total Cases" = c("1,000", "200", "3,214"),
 #'   "Total Deaths" = c("241", "3,240", "1,000"),
-#'   population = c(100000, 100000)
+#'   population = c(100000, 100000, 100000),
+#'   check.names = FALSE
 #' )
 #'
 #' prepare_data(df)

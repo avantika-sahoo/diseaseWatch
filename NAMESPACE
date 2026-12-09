@@ -5,6 +5,9 @@ export(create_section)
 export(generate_report)
 export(prepare_data)
 export(visualize_data)
+import(knitr)
+import(rnaturalearthdata)
+import(sf)
 importFrom(ggplot2,
   aes,
   geom_boxplot,
